@@ -1,0 +1,24 @@
+[Unit]
+Description=My Windows Link Gateway (OAuth 2.1 + Tailscale On-Demand MCP Proxy)
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=mwlink
+Group=mwlink
+WorkingDirectory=/srv/my-windows-link
+EnvironmentFile=/srv/my-windows-link/.env
+ExecStart=/srv/my-windows-link/bin/my-windows-link serve
+Restart=always
+RestartSec=3s
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/my-windows-link/data
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

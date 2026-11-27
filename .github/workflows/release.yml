@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Verify tests
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Build cross-platform binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p release
+          GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o release/my-windows-link-linux-amd64 .
+          GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o release/my-windows-link-linux-arm64 .
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o release/my-windows-link-windows-amd64.exe .
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w -H=windowsgui" -o release/my-windows-link-agent-windows-amd64.exe .
+          (cd release && sha256sum my-windows-link-* > SHA256SUMS.txt)
+          ls -lh release/
+          cat release/SHA256SUMS.txt
+
+      - name: Generate build provenance attestations
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "release/my-windows-link-*"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## My Windows Link ${{ github.ref_name }}
+
+            All binaries below were built transparently by GitHub Actions with SLSA build provenance attestations and verified SHA-256 checksums (`SHA256SUMS.txt`).
+
+            ### Release Assets
+            - **`my-windows-link-linux-amd64`** — Linux x86_64 VPS gateway (`serve`)
+            - **`my-windows-link-linux-arm64`** — Linux ARM64 VPS gateway (`serve`)
+            - **`my-windows-link-windows-amd64.exe`** — Windows CLI (`gen-totp`, `gen-secret`, foreground `agent` debugging)
+            - **`my-windows-link-agent-windows-amd64.exe`** — Windows silent no-console Agent (`-H=windowsgui`, zero black window popups)
+            - **`SHA256SUMS.txt`** — SHA-256 checksums for all binaries
+
+            ### Quick Install With an AI Agent
+            Point your AI coding agent (Antigravity, Claude Code, Codex, Gemini CLI, etc.) to [`AGENT_INSTALL.md`](https://github.com/elwina/my-windows-link/blob/main/AGENT_INSTALL.md).
+          files: |
+            release/my-windows-link-linux-amd64
+            release/my-windows-link-linux-arm64
+            release/my-windows-link-windows-amd64.exe
+            release/my-windows-link-agent-windows-amd64.exe
+            release/SHA256SUMS.txt

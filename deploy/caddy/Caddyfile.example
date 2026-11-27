@@ -1,0 +1,18 @@
+# Example Caddyfile snippet for My Windows Link
+# Use this option when TCP port 443 on your VPS is free and DNS is DNS-only (not proxied).
+# Caddy automatically obtains and renews a trusted Let's Encrypt HTTPS certificate.
+
+mcp.example.com {
+    encode zstd gzip
+
+    reverse_proxy 127.0.0.1:8080 {
+        flush_interval -1
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+    }
+}

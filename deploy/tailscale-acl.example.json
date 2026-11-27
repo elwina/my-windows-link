@@ -1,0 +1,10 @@
+{
+  "acls": [
+    {
+      "//": "Allow ONLY the VPS gateway (e.g. 100.64.0.10) to reach the Windows Agent port 8000 on your PC (e.g. 100.64.0.20)",
+      "action": "accept",
+      "src": ["100.64.0.10/32"],
+      "dst": ["100.64.0.20:8000"]
+    }
+  ]
+}

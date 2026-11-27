@@ -1,0 +1,33 @@
+# Secrets & runtime state
+.env
+.env.local
+.env.*
+!.env.example
+!deploy/.env.example
+!windows/.env.windows.example
+state.json
+state.json.tmp
+*.key
+*.pem
+*.crt
+*.log
+
+# Build artifacts
+/bin/
+/dist/
+my-windows-link
+my-windows-link.exe
+my-windows-link-*
+remote-desktop-mcp
+remote-desktop-mcp.exe
+remote-desktop-mcp-*
+gemini-remote-desktop
+gemini-remote-desktop.exe
+gemini-remote-desktop-*
+*.exe
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
