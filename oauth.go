@@ -125,6 +125,8 @@ func (o *OAuthServer) handleProtectedResourceMetadata(w http.ResponseWriter, r *
 	w.Header().Set("Cache-Control", "no-cache")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"resource":                 o.cfg.PublicBaseURL + "/mcp",
+		"resource_name":            "My Windows Link",
+		"logo_uri":                 o.cfg.PublicBaseURL + "/icon.png",
 		"authorization_servers":    []string{o.cfg.PublicBaseURL},
 		"bearer_methods_supported": []string{"header"},
 		"scopes_supported":         []string{defaultScope},
@@ -136,6 +138,7 @@ func (o *OAuthServer) handleAuthorizationServerMetadata(w http.ResponseWriter, r
 	w.Header().Set("Cache-Control", "no-cache")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"issuer":                                o.cfg.PublicBaseURL,
+		"logo_uri":                              o.cfg.PublicBaseURL + "/icon.png",
 		"authorization_endpoint":                o.cfg.PublicBaseURL + "/authorize",
 		"token_endpoint":                        o.cfg.PublicBaseURL + "/token",
 		"registration_endpoint":                 o.cfg.PublicBaseURL + "/register",

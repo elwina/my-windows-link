@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Config holds all runtime configuration for the RemoteDesktopMCP gateway.
+// Config holds all runtime configuration for the My Windows Link gateway.
 type Config struct {
 	ListenAddr    string
 	PublicBaseURL string

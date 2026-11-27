@@ -219,7 +219,7 @@ func (g *MCPGateway) handleInitialize(req *jsonRPCRequest, w http.ResponseWriter
 func builtinStatusToolJSON() json.RawMessage {
 	tool := map[string]any{
 		"name":        builtinStatusToolName,
-		"description": "Check whether the remote Windows PC is online via Tailscale and whether the local RemoteDesktopMCP Agent (CUA Driver + PowerShell) is listening and ready. Call this before starting a remote session or whenever you need to verify PC availability.",
+		"description": "Check whether the remote Windows PC is online via Tailscale and whether the local My Windows Link Agent (CUA Driver + PowerShell) is listening and ready. Call this before starting a remote session or whenever you need to verify PC availability.",
 		"inputSchema": map[string]any{
 			"type":       "object",
 			"properties": map[string]any{},

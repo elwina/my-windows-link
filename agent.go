@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-// AgentConfig configures the local Windows execution agent (`remote-desktop-mcp agent`).
+// AgentConfig configures the local Windows execution agent (`my-windows-link agent`).
 type AgentConfig struct {
 	ListenAddr   string
 	AuthKey      string
